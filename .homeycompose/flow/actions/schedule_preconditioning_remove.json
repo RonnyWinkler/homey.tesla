@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Remove preconditioning schedule",
+    "de": "Vorkonditionierungsplan entfernen",
+    "nl": "Schema voorconditionering verwijderen",
+    "fr": "Supprimer le programme de préconditionnement",
+    "it": "Rimuovi programma di preriscaldamento",
+    "sv": "Ta bort förkonditioneringsschema",
+    "no": "Fjern forhåndskondisjoneringsplan",
+    "es": "Eliminar horario de preacondicionamiento",
+    "da": "Fjern forudkonditioneringsplan",
+    "ru": "Удалить график предварительной подготовки",
+    "pl": "Usuń harmonogram przygotowania wstępnego"
+  },
+  "titleFormatted": {
+    "en": "Remove preconditioning schedule [[schedule]]",
+    "de": "Vorkonditionierungsplan [[schedule]] entfernen",
+    "nl": "Schema voorconditionering [[schedule]] verwijderen",
+    "fr": "Supprimer le programme de préconditionnement [[schedule]]",
+    "it": "Rimuovi programma di preriscaldamento [[schedule]]",
+    "sv": "Ta bort förkonditioneringsschema [[schedule]]",
+    "no": "Fjern forhåndskondisjoneringsplan [[schedule]]",
+    "es": "Eliminar horario de preacondicionamiento [[schedule]]",
+    "da": "Fjern forudkonditioneringsplan [[schedule]]",
+    "ru": "Удалить график предварительной подготовки [[schedule]]",
+    "pl": "Usuń harmonogram przygotowania wstępnego [[schedule]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "schedule",
+      "type": "autocomplete",
+      "title": {
+        "en": "Schedule",
+        "de": "Zeitplan",
+        "nl": "Schema",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Schema",
+        "no": "Plan",
+        "es": "Horario",
+        "da": "Tidsplan",
+        "ru": "Расписание",
+        "pl": "Harmonogram"
+      }
+    }
+  ]
+}

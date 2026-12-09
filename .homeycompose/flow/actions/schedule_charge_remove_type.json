@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "Remove charge schedules",
+    "de": "Ladepläne entfernen",
+    "nl": "Laadschema's verwijderen",
+    "fr": "Supprimer les programmes de charge",
+    "it": "Rimuovi programmi di ricarica",
+    "sv": "Ta bort laddscheman",
+    "no": "Fjern ladeplaner",
+    "es": "Eliminar horarios de carga",
+    "da": "Fjern ladeplaner",
+    "ru": "Удалить графики зарядки",
+    "pl": "Usuń harmonogramy ładowania"
+  },
+  "titleFormatted": {
+    "en": "Remove charge schedules of type [[type]]",
+    "de": "Ladepläne vom Typ [[type]] entfernen",
+    "nl": "Laadschema's van type [[type]] verwijderen",
+    "fr": "Supprimer les programmes de charge de type [[type]]",
+    "it": "Rimuovi programmi di ricarica di tipo [[type]]",
+    "sv": "Ta bort laddscheman av typen [[type]]",
+    "no": "Fjern ladeplaner av typen [[type]]",
+    "es": "Eliminar horarios de carga del tipo [[type]]",
+    "da": "Fjern ladeplaner af typen [[type]]",
+    "ru": "Удалить графики зарядки типа [[type]]",
+    "pl": "Usuń harmonogramy ładowania typu [[type]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "type",
+      "type": "dropdown",
+      "values": [
+        {
+        "id": "home",
+        "label": {
+          "en": "Home",
+          "de": "Zuhause",
+          "nl": "Thuis",
+          "fr": "Domicile",
+          "it": "Casa",
+          "sv": "Hem",
+          "no": "Hjem",
+          "es": "Hogar",
+          "da": "Hjem",
+          "ru": "Дом",
+          "pl": "Dom"
+        }
+        },
+        {
+        "id": "work",
+        "label": {
+          "en": "Work",
+          "de": "Arbeit",
+          "nl": "Werk",
+          "fr": "Travail",
+          "it": "Lavoro",
+          "sv": "Arbete",
+          "no": "Arbeid",
+          "es": "Trabajo",
+          "da": "Arbejde",
+          "ru": "Работа",
+          "pl": "Praca"
+        }
+        },
+        {
+        "id": "other",
+        "label": {
+          "en": "Other",
+          "de": "Andere",
+          "nl": "Overig",
+          "fr": "Autre",
+          "it": "Altro",
+          "sv": "Annat",
+          "no": "Annet",
+          "es": "Otro",
+          "da": "Andet",
+          "ru": "Другое",
+          "pl": "Inne"
+        }
+        }
+      ]
+    }
+  ]
+}

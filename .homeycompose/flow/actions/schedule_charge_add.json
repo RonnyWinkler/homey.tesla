@@ -1,0 +1,213 @@
+{
+  "title": {
+    "en": "Add charge schedule",
+    "de": "Ladeplan hinzufügen",
+    "nl": "Laadschema toevoegen",
+    "fr": "Ajouter le programme de charge",
+    "it": "Aggiungi programma di ricarica",
+    "sv": "Lägg till laddschema",
+    "no": "Legg til ladeplan",
+    "es": "Agregar horario de carga",
+    "da": "Tilføj ladeplan",
+    "ru": "Добавить график зарядки",
+    "pl": "Dodaj harmonogram ładowania"
+  },
+  "titleFormatted": {
+    "en": "Add charge schedule with name [[name]] for location [[location]] from [[start_time]] [[start_active]] to [[end_time]] [[end_active]] for [[days]], repeat: [[repeat]], active: [[active]]",
+    "de": "Ladeplan mit Name [[name]] für Standort [[location]] von [[start_active]] [[start_time]] bis [[end_active]] [[end_time]] für [[days]], wiederholen: [[repeat]], aktiv: [[active]]",
+    "nl": "Laadschema met naam [[name]] voor locatie [[location]] van [[start_active]] [[start_time]] tot [[end_active]] [[end_time]] voor [[days]], herhalen: [[repeat]], actief: [[active]]",
+    "fr": "Ajouter le programme de charge avec le nom [[name]] pour l'emplacement [[location]] de [[start_active]] [[start_time]] à [[end_active]] [[end_time]] pour [[days]], répéter: [[repeat]], actif: [[active]]",
+    "it": "Aggiungi programma di ricarica con nome [[name]] per la posizione [[location]] da [[start_active]] [[start_time]] a [[end_active]] [[end_time]] per [[days]], ripeti: [[repeat]], attivo: [[active]]",
+    "sv": "Lägg till laddschema med namn [[name]] för plats [[location]] från [[start_active]] [[start_time]] till [[end_active]] [[end_time]] för [[days]], upprepa: [[repeat]], aktiv: [[active]]",
+    "no": "Legg til ladeplan med navn [[name]] for sted [[location]] fra [[start_active]] [[start_time]] til [[end_active]] [[end_time]] for [[days]], gjenta: [[repeat]], aktiv: [[active]]",
+    "es": "Agregar horario de carga con nombre [[name]] para la ubicación [[location]] de [[start_active]] [[start_time]] a [[end_active]] [[end_time]] para [[days]], repetir: [[repeat]], activo: [[active]]",
+    "da": "Tilføj ladeplan med navn [[name]] for placering [[location]] fra [[start_active]] [[start_time]] til [[end_active]] [[end_time]] for [[days]], gentag: [[repeat]], aktiv: [[active]]",
+    "ru": "Добавить график зарядки с именем [[name]] для местоположения [[location]] с [[start_active]] [[start_time]] по [[end_active]] [[end_time]] для [[days]], повтор: [[repeat]], активно: [[active]]",
+    "pl": "Dodaj harmonogram ładowania z nazwą [[name]] dla lokalizacji [[location]] od [[start_active]] [[start_time]] do [[end_active]] [[end_time]] dla [[days]], powtórz: [[repeat]], aktywny: [[active]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "title": {
+        "en": "Name",
+        "de": "Name",
+        "nl": "Naam",
+        "fr": "Nom",
+        "it": "Nome",
+        "sv": "Namn",
+        "no": "Navn",
+        "es": "Nombre",
+        "da": "Navn",
+        "ru": "Имя",
+        "pl": "Nazwa"
+      }
+    },
+    {
+      "name": "start_active",
+      "type": "checkbox",
+      "title": {
+        "en": "Start active",
+        "de": "Start aktiv",
+        "nl": "Start actief",
+        "fr": "Début actif",
+        "it": "Inizio attivo",
+        "sv": "Start aktiv",
+        "no": "Start aktiv",
+        "es": "Inicio activo",
+        "da": "Start aktiv",
+        "ru": "Начало активно",
+        "pl": "Start aktywny"
+      }
+    },
+    {
+      "name": "end_active",
+      "type": "checkbox",
+      "title": {
+        "en": "End active",
+        "de": "Ende aktiv",
+        "nl": "Einde actief",
+        "fr": "Fin actif",
+        "it": "Fine attivo",
+        "sv": "Slut aktiv",
+        "no": "Slutt aktiv",
+        "es": "Fin activo",
+        "da": "Slut aktiv",
+        "ru": "Конец активно",
+        "pl": "Koniec aktywny"
+      }
+    },
+    {
+      "name": "start_time",
+      "type": "time",
+      "title": {
+        "en": "Start time",
+        "de": "Startzeit",
+        "nl": "Starttijd",
+        "fr": "Heure de début",
+        "it": "Ora di inizio",
+        "sv": "Starttid",
+        "no": "Starttid",
+        "es": "Hora de inicio",
+        "da": "Starttid",
+        "ru": "Время начала",
+        "pl": "Czas rozpoczęcia"
+      }
+    },
+    {
+      "name": "end_time",
+      "type": "time",
+      "title": {
+        "en": "End time",
+        "de": "Endzeit",
+        "nl": "Eindtijd",
+        "fr": "Heure de fin",
+        "it": "Ora di fine",
+        "sv": "Sluttid",
+        "no": "Sluttid",
+        "es": "Hora de fin",
+        "da": "Sluttid",
+        "ru": "Время окончания",
+        "pl": "Czas zakończenia"
+      }
+    },
+    {
+      "name": "repeat",
+      "type": "checkbox",
+      "title": {
+        "en": "Repeat",
+        "de": "Wiederholen",
+        "nl": "Herhalen",
+        "fr": "Répéter",
+        "it": "Ripeti",
+        "sv": "Upprepa",
+        "no": "Gjenta",
+        "es": "Repetir",
+        "da": "Gentag",
+        "ru": "Повторять",
+        "pl": "Powtarzaj"
+      }
+    },
+    {
+      "name": "active",
+      "type": "checkbox",
+      "title": {
+        "en": "Active",
+        "de": "Aktiv",
+        "nl": "Actief",
+        "fr": "Actif",
+        "it": "Attivo",
+        "sv": "Aktiv",
+        "no": "Aktiv",
+        "es": "Activo",
+        "da": "Aktiv",
+        "ru": "Активно",
+        "pl": "Aktywny"
+      }
+    },
+    {
+      "name": "days",
+      "type": "multiselect",
+      "title": {
+        "en": "Days",
+        "de": "Tage",
+        "nl": "Dagen",
+        "fr": "Jours",
+        "it": "Giorni",
+        "sv": "Dagar",
+        "no": "Dager",
+        "es": "Días",
+        "da": "Dage",
+        "ru": "Дни",
+        "pl": "Dni"
+      },
+      "values": [
+        { 
+          "id": "monday", 
+          "title": { "en": "Monday" } },
+        { 
+          "id": "tuesday", 
+          "title": { "en": "Tuesday" } },
+        { 
+          "id": "wednesday", 
+          "title": { "en": "Wednesday" } },
+        { 
+          "id": "thursday", 
+          "title": { "en": "Thursday" } },
+        { 
+          "id": "friday", 
+          "title": { "en": "Friday" } },
+        { 
+          "id": "saturday", 
+          "title": { "en": "Saturday" } },
+        { 
+          "id": "sunday", 
+          "title": { "en": "Sunday" } }
+      ],
+      "conjunction": "or"
+    },
+    {
+      "name": "location",
+      "type": "autocomplete",
+      "title": {
+        "en": "Location",
+        "de": "Ort",
+        "nl": "Locatie",
+        "fr": "Emplacement",
+        "it": "Posizione",
+        "sv": "Plats",
+        "no": "Sted",
+        "es": "Ubicación",
+        "da": "Placering",
+        "ru": "Местоположение",
+        "pl": "Lokalizacja"
+      }
+    }
+
+  ]
+}

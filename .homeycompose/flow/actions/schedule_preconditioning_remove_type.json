@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "Remove preconditioning schedules",
+    "de": "Vorkonditionierungspläne entfernen",
+    "nl": "Schema's voor voorconditionering verwijderen",
+    "fr": "Supprimer les programmes de préconditionnement",
+    "it": "Rimuovi programmi di preriscaldamento",
+    "sv": "Ta bort förkonditioneringsscheman",
+    "no": "Fjern forhåndskondisjoneringsplaner",
+    "es": "Eliminar horarios de preacondicionamiento",
+    "da": "Fjern forudkonditioneringsplaner",
+    "ru": "Удалить графики предварительной подготовки",
+    "pl": "Usuń harmonogramy przygotowania"
+  },
+  "titleFormatted": {
+    "en": "Remove preconditioning schedules of type [[type]]",
+    "de": "Vorkonditionierungspläne vom Typ [[type]] entfernen",
+    "nl": "Schema's voor voorconditionering van type [[type]] verwijderen",
+    "fr": "Supprimer les programmes de préconditionnement de type [[type]]",
+    "it": "Rimuovi programmi di preriscaldamento di tipo [[type]]",
+    "sv": "Ta bort förkonditioneringsscheman av typen [[type]]",
+    "no": "Fjern forhåndskondisjoneringsplaner av typen [[type]]",
+    "es": "Eliminar horarios de preacondicionamiento del tipo [[type]]",
+    "da": "Fjern forudkonditioneringsplaner af typen [[type]]",
+    "ru": "Удалить графики предварительной подготовки типа [[type]]",
+    "pl": "Usuń harmonogramy przygotowania typu [[type]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "type",
+      "type": "dropdown",
+      "values": [
+        {
+        "id": "home",
+        "label": {
+          "en": "Home",
+          "de": "Zuhause",
+          "nl": "Thuis",
+          "fr": "Domicile",
+          "it": "Casa",
+          "sv": "Hem",
+          "no": "Hjem",
+          "es": "Hogar",
+          "da": "Hjem",
+          "ru": "Дом",
+          "pl": "Dom"
+        }
+        },
+        {
+        "id": "work",
+        "label": {
+          "en": "Work",
+          "de": "Arbeit",
+          "nl": "Werk",
+          "fr": "Travail",
+          "it": "Lavoro",
+          "sv": "Arbete",
+          "no": "Arbeid",
+          "es": "Trabajo",
+          "da": "Arbejde",
+          "ru": "Работа",
+          "pl": "Praca"
+        }
+        },
+        {
+        "id": "other",
+        "label": {
+          "en": "Other",
+          "de": "Andere",
+          "nl": "Overig",
+          "fr": "Autre",
+          "it": "Altro",
+          "sv": "Annat",
+          "no": "Annet",
+          "es": "Otro",
+          "da": "Andet",
+          "ru": "Другое",
+          "pl": "Inne"
+        }
+        }
+      ]
+    }
+  ]
+}

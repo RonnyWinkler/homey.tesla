@@ -542,5 +542,11 @@
   },
   "4.5.3": {
     "en": "Fixed window position command."
+  },
+  "4.5.4": {
+    "en": "Fixed units for inverter data."
+  },
+  "4.6.0": {
+    "en": "Added charge/preconditioning schedules flow cards."
   }
 }

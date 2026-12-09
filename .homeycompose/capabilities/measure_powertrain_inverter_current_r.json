@@ -14,7 +14,7 @@
     "pl": "Prędkość inwersora"
   },
   "units": {
-    "en": "V"
+    "en": "A"
   },
   "insights": true,
   "getable": true,

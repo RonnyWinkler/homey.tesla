@@ -392,6 +392,106 @@ module.exports = class TeslaApp extends TeslaOAuth2App {
     .registerRunListener(async (args, state) => {
 				await args.device.flowActionBackupReserve(args.backup_reserve);
 		});
+
+    this.homey.flow.getActionCard('schedule_charge')
+    .registerRunListener(async (args, state) => {
+				await args.device.flowActionScheduleCharge(args.schedule.id, args.action);
+		})
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteScheduleChargeList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_preconditioning')
+    .registerRunListener(async (args, state) => {
+				await args.device.flowActionSchedulePreconditioning(args.schedule.id, args.action);
+		})
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteSchedulePreconditioningList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+
+    this.homey.flow.getActionCard('schedule_charge_remove')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionScheduleChargeRemove(args.schedule.id));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteScheduleChargeList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_preconditioning_remove')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionSchedulePreconditioningRemove(args.schedule.id));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteSchedulePreconditioningList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_charge_remove_type')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionScheduleChargeRemoveType(args.type));
+    });
+
+    this.homey.flow.getActionCard('schedule_preconditioning_remove_type')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionSchedulePreconditioningRemoveType(args.type));
+    });
+
+    this.homey.flow.getActionCard('schedule_charge_add')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionScheduleChargeAdd(args));
+    })
+    .registerArgumentAutocompleteListener('location', async (query, args) => {
+      const locationList = await args.device.getAutocompleteLocationList();
+      return locationList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_preconditioning_add')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionSchedulePreconditioningAdd(args));
+    })
+    .registerArgumentAutocompleteListener('location', async (query, args) => {
+      const locationList = await args.device.getAutocompleteLocationList();
+      return locationList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_charge_update')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionScheduleChargeUpdate(args));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteScheduleChargeList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getActionCard('schedule_preconditioning_update')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowActionSchedulePreconditioningUpdate(args));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteSchedulePreconditioningList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
   }
 
   // FLOW TRIGGER ======================================================================================
@@ -536,6 +636,29 @@ module.exports = class TeslaApp extends TeslaOAuth2App {
     .registerRunListener(async (args, state) => {
       return (await args.device.flowConditionLocationOnTheWayRunListener(args));
     });
+
+    this.homey.flow.getConditionCard('schedule_charge')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowConditionScheduleChargeRunListener(args));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteScheduleChargeList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
+    this.homey.flow.getConditionCard('schedule_preconditioning')
+    .registerRunListener(async (args, state) => {
+      return (await args.device.flowConditionSchedulePreconditioningRunListener(args));
+    })
+    .registerArgumentAutocompleteListener('schedule', async (query, args) => {
+      const scheduleList = await args.device.getAutocompleteSchedulePreconditioningList();
+      return scheduleList.filter((result) => { 
+        return result.name.toLowerCase().includes(query.toLowerCase());
+      });
+    });
+
 
   }
 

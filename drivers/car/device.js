@@ -20,6 +20,7 @@ const RETRY_DELAY = 5; // xx seconds delay between retries sending commands
 const BLE_TIMEOUT_CARSERVER = 20 * 1000; // xx seconds timeout waiting for BLE streaming response
 const BLE_TIMEOUT_VCSEC = 20 * 1000; // xx seconds timeout waiting for BLE streaming response
 const TELEMETRY_LOG_MAX_LENGTH = 100;
+const SCHEDULE_UPDATE_INTERVAL = 1000 * 60 * 5; // 5 min
 
 const CONSTANTS = require('../../lib/constants');
 const Mappings = require('../../lib/mappings');
@@ -33,6 +34,8 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     // init global flags
     this.syncIsActive = false;
     this._telemetryRetryCounter = 0;
+    this._schedules = {};
+    this._scheduleUpdateTimestamp = 0;
 
     // Update device
     await this._updateCapabilities();
@@ -854,7 +857,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     }
 
     // car data
-    let query = ['charge_state', 'climate_state', 'closures_state', 'drive_state', 'gui_settings', 'vehicle_config', 'vehicle_state'];
+    let query = ['charge_state', 'climate_state', 'closures_state', 'drive_state', 'gui_settings', 'vehicle_config', 'vehicle_state', 'charge_schedule_data', 'preconditioning_schedule_data'];
     // if (this._settings.polling_location){
     if (this.isPollingLocationActive()){
       query.push('location_data');
@@ -1033,6 +1036,10 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     return await this.oAuth2Client.getVehicleData(this.getData().id, query);
   }
 
+  async _getCarDataApiCached(){
+    return await this.oAuth2Client.getVehicleDataCached(this.getData().id);
+  }
+
   // async _getCarDataBle(query){
   //   return await this.oAuth2Client.getVehicleData(this.getData().id, query);
   // }
@@ -1055,6 +1062,15 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     if (this.hasCapability('last_online') && data != undefined){
       let time = this._getLocalTimeString(new Date());
       await this.setCapabilityValue('last_online', time);
+    }
+
+    // remember schedule data for flow card autocomplete selection
+    if (data.charge_schedule_data || data.preconditioning_schedule_data) {
+      let schedule = {}
+      schedule.charge_schedule_data = data.charge_schedule_data || {charge_schedules: []};
+      schedule.preconditioning_schedule_data = data.preconditioning_schedule_data || {preconditioning_schedules: []};
+      this._schedules = schedule;
+      this._scheduleUpdateTimestamp = Date.now();
     }
 
     // Vehicle Data
@@ -1101,7 +1117,10 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         catch(error){}
         if (!co || !co.units || co.units != data.gui_settings.gui_tirepressure_units){
           co['units'] = data.gui_settings.gui_tirepressure_units;
-          this.setCapabilityOptions('measure_car_tpms_pressure_fl', co);
+          try{
+            this.setCapabilityOptions('measure_car_tpms_pressure_fl', co);
+          }
+          catch(error){}
         }
       }
       if (this.hasCapability('measure_car_tpms_pressure_fr') && data.vehicle_state && data.vehicle_state.tpms_pressure_fr != undefined && data.gui_settings){
@@ -1114,7 +1133,10 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         catch(error){}
         if (!co || !co.units || co.units != data.gui_settings.gui_tirepressure_units){
           co['units'] = data.gui_settings.gui_tirepressure_units;
-          this.setCapabilityOptions('measure_car_tpms_pressure_fr', co);
+          try{
+            this.setCapabilityOptions('measure_car_tpms_pressure_fr', co);
+          }
+          catch(error){}
         }
       }
       if (this.hasCapability('measure_car_tpms_pressure_rl') && data.vehicle_state && data.vehicle_state.tpms_pressure_rl != undefined && data.gui_settings){
@@ -1127,7 +1149,10 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         catch(error){}
         if (!co || !co.units || co.units != data.gui_settings.gui_tirepressure_units){
           co['units'] = data.gui_settings.gui_tirepressure_units;
-          this.setCapabilityOptions('measure_car_tpms_pressure_rl', co);
+          try{
+            this.setCapabilityOptions('measure_car_tpms_pressure_rl', co);
+          }
+          catch(error){}
         }
       }
       if (this.hasCapability('measure_car_tpms_pressure_rr') && data.vehicle_state && data.vehicle_state.tpms_pressure_rr != undefined && data.gui_settings){
@@ -1140,7 +1165,10 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         catch(error){}
         if (!co || !co.units || co.units != data.gui_settings.gui_tirepressure_units){
           co['units'] = data.gui_settings.gui_tirepressure_units;
-          this.setCapabilityOptions('measure_car_tpms_pressure_rr', co);
+          try{
+            this.setCapabilityOptions('measure_car_tpms_pressure_rr', co);
+          }
+          catch(error){}
         }
       }
 
@@ -1431,6 +1459,55 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     // this.log("Update widgets (realtime event)...");
     await this.homey.api.realtime("car_data_changed", {id: this.getData().id} );
 
+  }
+
+  async getCarSchedules(){
+    // const cacheIsFresh =
+    //   this._scheduleUpdateTimestamp > 0 &&
+    //   Date.now() - this._scheduleUpdateTimestamp < SCHEDULE_UPDATE_INTERVAL;
+
+    // if (cacheIsFresh) {
+    //   return this._schedules;
+    // }
+
+    let state = await this.getCarStateUpdate();
+    if (state.state != CONSTANTS.STATE_ONLINE){ 
+      // throw new Error('Car is not online');
+      if (this._schedules && Object.keys(this._schedules).length > 0) {
+        return this._schedules;
+      }
+      else{
+        throw new Error('Car is not online and no cached schedules available');
+      }
+    }
+
+    // If FleetAPI (polling) is active, then use cached data
+    if (this._settings && this._settings.polling_active) {
+      if (this._schedules && Object.keys(this._schedules).length > 0) {
+        return this._schedules;
+      }
+    }
+
+    // If not FleetAPI is used, then fetch the schedules directly from the car
+    let query = ['charge_schedule_data', 'preconditioning_schedule_data'];
+    try{
+      const data = await this._getCarDataTarget(query);
+      // const data = await this._getCarDataApiCached(this.getData().id);
+
+      this.log("Car charge schedules request state: ", data.charge_schedule_data?.charge_schedules?.length || 'no data');
+      this.log("Car preconditioning schedules request state: ", data.preconditioning_schedule_data?.preconditioning_schedules?.length || 'no data');
+      let result = {}
+      result.charge_schedule_data = data.charge_schedule_data || {charge_schedules: []};
+      result.preconditioning_schedule_data = data.preconditioning_schedule_data || {preconditioning_schedules: []};
+
+      this._schedules = result;
+      this._scheduleUpdateTimestamp = Date.now();
+
+      return result;
+    }
+    catch(error){
+      this.log("getCarSchedules error: ", error.message);
+    }
   }
 
   // State checks =======================================================================================
@@ -2525,7 +2602,73 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
           // volumeDelta
         };
         break;
-  
+
+        
+      // Schedules
+      case 'commandScheduleCharge':
+        result.command = 'addChargeScheduleAction';
+        result.params = { 
+          id: params.schedule.id,
+          name: params.schedule.name,
+          daysOfWeek: params.schedule.days_of_week,
+          startEnabled: params.schedule.start_enabled,
+          startTime: params.schedule.start_time,
+          endEnabled: params.schedule.end_enabled,
+          endTime: params.schedule.end_time,
+          oneTime: params.schedule.one_time,
+          enabled: params.schedule.enabled,
+          latitude: params.schedule.latitude,
+          longitude: params.schedule.longitude
+        };
+        break;
+
+      case 'commandSchedulePreconditioning':
+        result.command = 'addPreconditionScheduleAction';
+        result.params = { 
+          id: params.schedule.id,
+          name: params.schedule.name,
+          daysOfWeek: params.schedule.days_of_week,
+          preconditionTime: params.schedule.precondition_time,
+          oneTime: params.schedule.one_time,
+          enabled: params.schedule.enabled,
+          latitude: params.schedule.latitude,
+          longitude: params.schedule.longitude
+        };
+        break;
+
+      case 'commandScheduleChargeRemove':
+        result.command = 'removeChargeScheduleAction';
+        result.params = { 
+          id: params.scheduleId
+        };
+        break;
+
+      case 'commandSchedulePreconditioningRemove':
+        result.command = 'removePreconditionScheduleAction';
+        result.params = { 
+          id: params.scheduleId
+        };
+        break;
+
+
+      case 'commandScheduleChargeRemoveBatch':
+        result.command = 'batchRemoveChargeSchedulesAction';
+        result.params = { 
+          home: params.home,
+          work: params.work,
+          other: params.other
+        };
+        break;
+
+      case 'commandSchedulePreconditioningRemoveBatch':
+        result.command = 'batchRemovePreconditionSchedulesAction';
+        result.params = { 
+          home: params.home,
+          work: params.work,
+          other: params.other
+        };
+        break;
+
       // error if not valid
       default:
         throw new Error("REST command "+apiFunction+" not supported yet for CommandProtocol");
@@ -2576,6 +2719,31 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
   async _commandDoorAction(door, action){
     await this.sendCommand('commandDoorAction', {door, action});
   }
+
+  async _commandScheduleCharge(schedule){
+    await this.sendCommand('commandScheduleCharge', {schedule});
+  }
+
+  async _commandSchedulePreconditioning(schedule){
+    await this.sendCommand('commandSchedulePreconditioning', {schedule});
+  }
+
+  async _commandScheduleChargeRemove(scheduleId){
+    await this.sendCommand('commandScheduleChargeRemove', {scheduleId});
+  }
+
+  async _commandScheduleChargeRemoveBatch(home, work, other){
+    await this.sendCommand('commandScheduleChargeRemoveBatch', {home, work, other});
+  }
+
+  async _commandSchedulePreconditioningRemove(scheduleId){
+    await this.sendCommand('commandSchedulePreconditioningRemove', {scheduleId});
+  }
+
+  async _commandSchedulePreconditioningRemoveBatch(home, work, other){
+    await this.sendCommand('commandSchedulePreconditioningRemoveBatch', {home, work, other});
+  }
+
 
   async bleRegisterKey(statusCallback){
     // await this.sendCommand('bleRegisterKey', {});
@@ -2769,6 +2937,153 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     return {costs, average_costs, percentage};
   }
 
+  async flowActionScheduleCharge(scheduleId, action){
+    const schedules = await this.getCarSchedules();
+    let schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${scheduleId} not found`);
+    }
+    schedule.enabled = action === 'on';
+    await this._commandScheduleCharge(schedule);
+  }
+
+  async flowActionSchedulePreconditioning(scheduleId, action){
+    const schedules = await this.getCarSchedules();
+    let schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${scheduleId} not found`);
+    }
+    schedule.enabled = action === 'on';
+    await this._commandSchedulePreconditioning(schedule);
+  }
+
+  async flowActionScheduleChargeRemove(scheduleId){
+    await this._commandScheduleChargeRemove(scheduleId);
+  }
+
+  async flowActionSchedulePreconditioningRemove(scheduleId){
+    await this._commandSchedulePreconditioningRemove(scheduleId);
+  }
+
+  async flowActionScheduleChargeRemoveType(type){
+    let home = false;
+    let work = false;
+    let other = false;
+    switch (type){
+      case 'home':
+        home = true;
+        break;
+      case 'work':
+        work = true;
+        break;
+      case 'other':
+        other = true;
+        break;
+    }
+    await this._commandScheduleChargeRemoveBatch({home, work, other});
+  }
+
+  async flowActionSchedulePreconditioningRemoveType(type){
+    let home = false;
+    let work = false;
+    let other = false;
+    switch (type){
+      case 'home':
+        home = true;
+        break;
+      case 'work':
+        work = true;
+        break;
+      case 'other':
+        other = true;
+        break;
+    }
+    await this._commandSchedulePreconditioningRemoveBatch({home, work, other});
+  }
+ 
+  async flowActionScheduleChargeAdd(args){
+    let locationDevice = this.getLocationDevice();
+    let locations = locationDevice.getLocations();
+    let location = locations.find(location => location.id === args.location.id);
+    let schedule = {
+      id: Math.floor(Date.now() / 1000),
+      name: args.name,
+      days_of_week: this._toDaysOfWeekMask(args.days),
+      start_enabled: args.start_active ?? true,
+      start_time: this._toScheduleTime(args.start_time),
+      end_enabled: args.end_active ?? true,
+      end_time: this._toScheduleTime(args.end_time),
+      one_time: !args.repeat,
+      enabled: args.active,
+      latitude: location.latitude,
+      longitude: location.longitude,
+    };
+    await this._commandScheduleCharge(schedule);
+  }
+  
+  async flowActionSchedulePreconditioningAdd(args){
+    let locationDevice = this.getLocationDevice();
+    let locations = locationDevice.getLocations();
+    let location = locations.find(location => location.id === args.location.id);
+    let schedule = {
+      id: Math.floor(Date.now() / 1000),
+      name: args.name,
+      days_of_week: this._toDaysOfWeekMask(args.days),
+      precondition_time: this._toScheduleTime(args.precondition_time),
+      one_time: !args.repeat,
+      enabled: args.active,
+      latitude: location.latitude,
+      longitude: location.longitude,
+    };
+    await this._commandSchedulePreconditioning(schedule);
+  }
+
+  async flowActionScheduleChargeUpdate(args){
+    const schedules = await this.getCarSchedules();
+    let schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
+      entry => String(entry.id) === String(args.schedule.id)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${args.schedule.id} not found`);
+    }
+
+    const updatedSchedule = {
+      ...schedule,
+      days_of_week: this._toDaysOfWeekMask(args.days),
+      start_enabled: args.start_active ?? true,
+      start_time: this._toScheduleTime(args.start_time),
+      end_enabled: args.end_active ?? true,
+      end_time: this._toScheduleTime(args.end_time),
+      one_time: !args.repeat,
+      enabled: args.active
+    };
+    await this._commandScheduleCharge(updatedSchedule);
+  }
+
+  async flowActionSchedulePreconditioningUpdate(args){
+    const schedules = await this.getCarSchedules();
+    let schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
+      entry => String(entry.id) === String(args.schedule.id)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${args.schedule.id} not found`);
+    }
+
+    const updatedSchedule = {
+      ...schedule,
+      days_of_week: this._toDaysOfWeekMask(args.days),
+      precondition_time: this._toScheduleTime(args.precondition_time),
+      one_time: !args.repeat,
+      enabled: args.active
+    };
+    await this._commandSchedulePreconditioning(updatedSchedule);
+  }
+
+
   // FLOW CONDITIONS =======================================================================================
   async flowConditionApiCostsDailyAverageRunListener(args){
     let costs = this.getCapabilityValue('measure_api_costs');
@@ -2785,6 +3100,81 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     let targetCosts = (10.0 / 30 * days).toFixed(2);
     let result = (costs * 100.0 / targetCosts).toFixed(2); 
     return ( result > args.value );
+  }
+
+  async flowConditionScheduleChargeRunListener(args){
+    const scheduleId = args.schedule?.id;
+    if (scheduleId == null) {
+      return false;
+    }
+    const schedules = await this.getCarSchedules();
+    const schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+
+    return schedule?.enabled === true;
+  }
+  
+  async flowConditionSchedulePreconditioningRunListener(args){
+    const scheduleId = args.schedule?.id;
+    if (scheduleId == null) {
+      return false;
+    }
+    const schedules = await this.getCarSchedules();
+    const schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+
+    return schedule?.enabled === true;  
+  }
+
+  // FLOW AUTOCOMPLETE =======================================================================================
+  async getAutocompleteScheduleChargeList(){
+    // throws Error if car is offline, don't catch, show this Error in flow card
+    let carData = await this.getCarSchedules();
+    if (!carData || !carData.charge_schedule_data || !carData.charge_schedule_data.charge_schedules || carData.charge_schedule_data.charge_schedules.length === 0){
+      throw new Error("No schedules available");
+    }
+    let scheduleList = [];
+    for (let i = 0; i < carData.charge_schedule_data.charge_schedules.length; i++){
+      let scheduleText = this._formatSchedule(carData.charge_schedule_data.charge_schedules[i]);
+      scheduleList.push({
+        id: carData.charge_schedule_data.charge_schedules[i].id,
+        name: scheduleText
+      });
+    }
+    return scheduleList;
+  }
+
+  async getAutocompleteSchedulePreconditioningList(){
+    // throws Error if car is offline, don't catch, show this Error in flow card
+    let carData = await this.getCarSchedules();
+    if (!carData || !carData.preconditioning_schedule_data || !carData.preconditioning_schedule_data.precondition_schedules || carData.preconditioning_schedule_data.precondition_schedules.length === 0){
+      throw new Error("No schedules available");
+    }
+    let scheduleList = [];
+    for (let i = 0; i < carData.preconditioning_schedule_data.precondition_schedules.length; i++){
+      let scheduleText = this._formatSchedule(carData.preconditioning_schedule_data.precondition_schedules[i]);
+      scheduleList.push({
+        id: carData.preconditioning_schedule_data.precondition_schedules[i].id,
+        name: scheduleText
+      });
+    }
+    return scheduleList;
+  }
+
+  async getAutocompleteLocationList(){
+    this.log("Getting location device...");
+    let locationDevice = this.getLocationDevice();
+    let locations = locationDevice.getLocations();
+    let result = [];
+    for (let i = 0; i < locations.length; i++){
+      result.push({
+        id: locations[i].id,
+        name: locations[i].name
+      }); 
+    }
+    return result;
   }
 
   // TELEMETRY FUNCTIONS =======================================================================================
@@ -3126,4 +3516,53 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     this.setStoreValue('telemetry_log', log);
   }
 
+  // HELPERS =======================================================================================
+  _formatSchedule(schedule) {
+    const dayLabels = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    const displayOrder = [1, 2, 3, 4, 5, 6, 0];
+
+    const days = displayOrder
+      .filter(day => (schedule.days_of_week & (1 << day)) !== 0)
+      .map(day => dayLabels[day])
+      .join(', ');
+
+    const formatTime = minutes => {
+      const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
+      const remainder = String(minutes % 60).padStart(2, '0');
+      return `${hours}:${remainder}`;
+    };
+
+    let time;
+    if (Number.isInteger(schedule.precondition_time)) {
+      time = formatTime(schedule.precondition_time);
+    } else {
+      const start = schedule.start_enabled ? formatTime(schedule.start_time) : '';
+      const end = schedule.end_enabled ? formatTime(schedule.end_time) : '';
+      time = [start, end].filter(Boolean).join('-');
+    }
+
+    const details = [days, time].filter(Boolean).join(' ');
+    return [schedule.name?.trim(), details].filter(Boolean).join(' – ');
+  }
+
+  _toDaysOfWeekMask(selection = []) {
+    const days = [
+      'sunday', 'monday', 'tuesday', 'wednesday',
+      'thursday', 'friday', 'saturday',
+    ];
+
+    let mask = 0;
+    for (const day of selection) {
+      const bit = days.indexOf(day?.id ?? day);
+      if (bit >= 0) {
+        mask |= 1 << bit;
+      }
+    }
+    return mask;
+  }
+
+  _toScheduleTime(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  }
 }

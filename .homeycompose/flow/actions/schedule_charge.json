@@ -1,0 +1,90 @@
+{
+  "title": {
+    "en": "Activate/deactivate charge schedule",
+    "de": "Ladeplan aktivieren/deaktivieren",
+    "nl": "Laadschema activeren/deactiveren",
+    "fr": "Activer/désactiver le programme de charge",
+    "it": "Attiva/disattiva programma di ricarica",
+    "sv": "Aktivera/inaktivera laddschema",
+    "no": "Aktiver/deaktiver ladeplan",
+    "es": "Activar/desactivar horario de carga",
+    "da": "Aktiver/deaktiver ladeplan",
+    "ru": "Активировать/деактивировать график зарядки",
+    "pl": "Aktywuj/dezaktywuj harmonogram ładowania"
+  },
+  "titleFormatted": {
+    "en": "[[action]] charge schedule [[schedule]]",
+    "de": "Ladeplan [[schedule]] [[action]]",
+    "nl": "Laadschema [[schedule]] [[action]]",
+    "fr": "[[action]] le programme de charge [[schedule]]",
+    "it": "[[action]] programma di ricarica [[schedule]]",
+    "sv": "[[action]] laddschema [[schedule]]",
+    "no": "Ladeplan [[schedule]] [[action]]",
+    "es": "[[action]] horario de carga [[schedule]]",
+    "da": "Ladeplan [[schedule]] [[action]]",
+    "ru": "[[action]] график зарядки [[schedule]]",
+    "pl": "[[action]] harmonogram ładowania [[schedule]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "action",
+      "type": "dropdown",
+      "values": [
+        {
+        "id": "on",
+        "label": {
+          "en": "Activate",
+          "de": "Aktivieren",
+          "nl": "Activeren",
+          "fr": "Activer",
+          "it": "Attiva",
+          "sv": "Aktivera",
+          "no": "Aktiver",
+          "es": "Activar",
+          "da": "Aktiver",
+          "ru": "Активировать",
+          "pl": "Aktywuj"
+        }
+        },
+        {
+        "id": "off",
+        "label": {
+          "en": "Deactivate",
+          "de": "Deaktivieren",
+          "nl": "Deactiveren",
+          "fr": "Désactiver",
+          "it": "Disattiva",
+          "sv": "Inaktivera",
+          "no": "Deaktiver",
+          "es": "Desactivar",
+          "da": "Deaktiver",
+          "ru": "Деактивировать",
+          "pl": "Dezaktywuj"
+        }
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "type": "autocomplete",
+      "title": {
+        "en": "Schedule",
+        "de": "Zeitplan",
+        "nl": "Schema",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Schema",
+        "no": "Plan",
+        "es": "Horario",
+        "da": "Tidsplan",
+        "ru": "Расписание",
+        "pl": "Harmonogram"
+      }
+    }
+  ]
+}

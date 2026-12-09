@@ -1,0 +1,144 @@
+{
+  "title": {
+    "en": "Update preconditioning schedule",
+    "de": "Vorkonditionierungsplan aktualisieren",
+    "nl": "Voorverwarmingsschema bijwerken",
+    "fr": "Mettre à jour le programme de préconditionnement",
+    "it": "Aggiorna programma di preriscaldamento",
+    "sv": "Uppdatera förkonditioneringsschema",
+    "no": "Oppdater forvarmingsplan",
+    "es": "Actualizar horario de preacondicionamiento",
+    "da": "Opdater forvarmningsplan",
+    "ru": "Обновить график предварительной подготовки",
+    "pl": "Zaktualizuj harmonogram przygotowania"
+  },
+  "titleFormatted": {
+    "en": "Update preconditioning schedule [[schedule]] for [[precondition_time]] for [[days]], repeat: [[repeat]], active: [[active]]",
+    "de": "Aktualisiere Vorkonditionierungsplan [[schedule]] für [[precondition_time]] für [[days]], wiederholen: [[repeat]], aktiv: [[active]]",
+    "nl": "Werk voorverwarmingsschema [[schedule]] bij voor [[precondition_time]] voor [[days]], herhalen: [[repeat]], actief: [[active]]",
+    "fr": "Mettre à jour le programme de préconditionnement [[schedule]] pour [[precondition_time]] pour [[days]], répéter: [[repeat]], actif: [[active]]",
+    "it": "Aggiorna programma di preriscaldamento [[schedule]] per [[precondition_time]] per [[days]], ripeti: [[repeat]], attivo: [[active]]",
+    "sv": "Uppdatera förkonditioneringsschema [[schedule]] för [[precondition_time]] för [[days]], upprepa: [[repeat]], aktiv: [[active]]",
+    "no": "Oppdater forvarmingsplan [[schedule]] for [[precondition_time]] for [[days]], gjenta: [[repeat]], aktiv: [[active]]",
+    "es": "Actualizar horario de preacondicionamiento [[schedule]] para [[precondition_time]] para [[days]], repetir: [[repeat]], activo: [[active]]",
+    "da": "Opdater forvarmningsplan [[schedule]] for [[precondition_time]] for [[days]], gentag: [[repeat]], aktiv: [[active]]",
+    "ru": "Обновить график предварительной подготовки [[schedule]] для [[precondition_time]] для [[days]], повтор: [[repeat]], активно: [[active]]",
+    "pl": "Zaktualizuj harmonogram przygotowania [[schedule]] dla [[precondition_time]] dla [[days]], powtórz: [[repeat]], aktywny: [[active]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "precondition_time",
+      "type": "time",
+      "title": {
+        "en": "Precondition until",
+        "de": "Vorklimatisierung bis",
+        "nl": "Voorverwarmen tot",
+        "fr": "Préconditionner jusqu'à",
+        "it": "Preriscaldamento fino a",
+        "sv": "Förkonditionera till",
+        "no": "Forvarm til",
+        "es": "Preacondicionar hasta",
+        "da": "Forvarm til",
+        "ru": "Предварительная подготовка до",
+        "pl": "Przygotowanie do"
+      }
+    },
+    {
+      "name": "repeat",
+      "type": "checkbox",
+      "title": {
+        "en": "Repeat",
+        "de": "Wiederholen",
+        "nl": "Herhalen",
+        "fr": "Répéter",
+        "it": "Ripeti",
+        "sv": "Upprepa",
+        "no": "Gjenta",
+        "es": "Repetir",
+        "da": "Gentag",
+        "ru": "Повторять",
+        "pl": "Powtarzaj"
+      }
+    },
+    {
+      "name": "active",
+      "type": "checkbox",
+      "title": {
+        "en": "Active",
+        "de": "Aktiv",
+        "nl": "Actief",
+        "fr": "Actif",
+        "it": "Attivo",
+        "sv": "Aktiv",
+        "no": "Aktiv",
+        "es": "Activo",
+        "da": "Aktiv",
+        "ru": "Активно",
+        "pl": "Aktywny"
+      }
+    },
+    {
+      "name": "days",
+      "type": "multiselect",
+      "title": {
+        "en": "Days",
+        "de": "Tage",
+        "nl": "Dagen",
+        "fr": "Jours",
+        "it": "Giorni",
+        "sv": "Dagar",
+        "no": "Dager",
+        "es": "Días",
+        "da": "Dage",
+        "ru": "Дни",
+        "pl": "Dni"
+      },
+      "values": [
+        { 
+          "id": "monday", 
+          "title": { "en": "Monday" } },
+        { 
+          "id": "tuesday", 
+          "title": { "en": "Tuesday" } },
+        { 
+          "id": "wednesday", 
+          "title": { "en": "Wednesday" } },
+        { 
+          "id": "thursday", 
+          "title": { "en": "Thursday" } },
+        { 
+          "id": "friday", 
+          "title": { "en": "Friday" } },
+        { 
+          "id": "saturday", 
+          "title": { "en": "Saturday" } },
+        { 
+          "id": "sunday", 
+          "title": { "en": "Sunday" } }
+      ],
+      "conjunction": "or"
+    },
+    {
+      "name": "schedule",
+      "type": "autocomplete",
+      "title": {
+        "en": "Schedule",
+        "de": "Zeitplan",
+        "nl": "Schema",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Schema",
+        "no": "Plan",
+        "es": "Horario",
+        "da": "Tidsplan",
+        "ru": "Расписание",
+        "pl": "Harmonogram"
+      }
+    }
+  ]
+}

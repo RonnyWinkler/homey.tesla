@@ -1,0 +1,196 @@
+{
+  "title": {
+    "en": "Update charge schedule",
+    "de": "Ladeplan aktualisieren",
+    "nl": "Laadschema bijwerken",
+    "fr": "Mettre à jour le programme de charge",
+    "it": "Aggiorna programma di ricarica",
+    "sv": "Uppdatera laddschema",
+    "no": "Oppdater ladeplan",
+    "es": "Actualizar horario de carga",
+    "da": "Opdater ladeplan",
+    "ru": "Обновить график зарядки",
+    "pl": "Aktualizuj harmonogram ładowania"
+  },
+  "titleFormatted": {
+    "en": "Update charge schedule [[schedule]] from [[start_time]] [[start_active]] to [[end_time]] [[end_active]] for [[days]], repeat: [[repeat]], active: [[active]]",
+    "de": "Aktualisiere Ladeplan [[schedule]] von [[start_time]] [[start_active]] bis [[end_time]] [[end_active]] für [[days]], wiederholen: [[repeat]], aktiv: [[active]]",
+    "nl": "Actualiseer laadschema [[schedule]] van [[start_time]] [[start_active]] tot [[end_time]] [[end_active]] voor [[days]], herhalen: [[repeat]], actief: [[active]]",
+    "fr": "Actualiser le programme de charge [[schedule]] de [[start_time]] [[start_active]] à [[end_time]] [[end_active]] pour [[days]], répéter: [[repeat]], actif: [[active]]",
+    "it": "Aggiorna programma di ricarica [[schedule]] da [[start_time]] [[start_active]] a [[end_time]] [[end_active]] per [[days]], ripeti: [[repeat]], attivo: [[active]]",
+    "sv": "Uppdatera laddschema [[schedule]] från [[start_time]] [[start_active]] till [[end_time]] [[end_active]] för [[days]], upprepa: [[repeat]], aktiv: [[active]]",
+    "no": "Oppdater ladeplan [[schedule]] fra [[start_time]] [[start_active]] til [[end_time]] [[end_active]] for [[days]], gjenta: [[repeat]], aktiv: [[active]]",
+    "es": "Actualizar horario de carga [[schedule]] de [[start_time]] [[start_active]] a [[end_time]] [[end_active]] para [[days]], repetir: [[repeat]], activo: [[active]]",
+    "da": "Opdater ladeplan [[schedule]] fra [[start_time]] [[start_active]] til [[end_time]] [[end_active]] for [[days]], gentag: [[repeat]], aktiv: [[active]]",
+    "ru": "Обновить график зарядки [[schedule]] с [[start_time]] [[start_active]] по [[end_time]] [[end_active]] для [[days]], повтор: [[repeat]], активно: [[active]]",
+    "pl": "Aktualizuj harmonogram ładowania [[schedule]] od [[start_time]] [[start_active]] do [[end_time]] [[end_active]] dla [[days]], powtórz: [[repeat]], aktywny: [[active]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "start_active",
+      "type": "checkbox",
+      "title": {
+        "en": "Start active",
+        "de": "Start aktiv",
+        "nl": "Start actief",
+        "fr": "Début actif",
+        "it": "Inizio attivo",
+        "sv": "Start aktiv",
+        "no": "Start aktiv",
+        "es": "Inicio activo",
+        "da": "Start aktiv",
+        "ru": "Начало активно",
+        "pl": "Start aktywny"
+      }
+    },
+    {
+      "name": "end_active",
+      "type": "checkbox",
+      "title": {
+        "en": "End active",
+        "de": "Ende aktiv",
+        "nl": "Einde actief",
+        "fr": "Fin actif",
+        "it": "Fine attivo",
+        "sv": "Slut aktiv",
+        "no": "Slutt aktiv",
+        "es": "Fin activo",
+        "da": "Slut aktiv",
+        "ru": "Конец активно",
+        "pl": "Koniec aktywny"
+      }
+    },
+    {
+      "name": "start_time",
+      "type": "time",
+      "title": {
+        "en": "Start time",
+        "de": "Startzeit",
+        "nl": "Starttijd",
+        "fr": "Heure de début",
+        "it": "Ora di inizio",
+        "sv": "Starttid",
+        "no": "Starttid",
+        "es": "Hora de inicio",
+        "da": "Starttid",
+        "ru": "Время начала",
+        "pl": "Czas rozpoczęcia"
+      }
+    },
+    {
+      "name": "end_time",
+      "type": "time",
+      "title": {
+        "en": "End time",
+        "de": "Endzeit",
+        "nl": "Eindtijd",
+        "fr": "Heure de fin",
+        "it": "Ora di fine",
+        "sv": "Sluttid",
+        "no": "Sluttid",
+        "es": "Hora de fin",
+        "da": "Sluttid",
+        "ru": "Время окончания",
+        "pl": "Czas zakończenia"
+      }
+    },
+    {
+      "name": "repeat",
+      "type": "checkbox",
+      "title": {
+        "en": "Repeat",
+        "de": "Wiederholen",
+        "nl": "Herhalen",
+        "fr": "Répéter",
+        "it": "Ripeti",
+        "sv": "Upprepa",
+        "no": "Gjenta",
+        "es": "Repetir",
+        "da": "Gentag",
+        "ru": "Повторять",
+        "pl": "Powtarzaj"
+      }
+    },
+    {
+      "name": "active",
+      "type": "checkbox",
+      "title": {
+        "en": "Active",
+        "de": "Aktiv",
+        "nl": "Actief",
+        "fr": "Actif",
+        "it": "Attivo",
+        "sv": "Aktiv",
+        "no": "Aktiv",
+        "es": "Activo",
+        "da": "Aktiv",
+        "ru": "Активно",
+        "pl": "Aktywny"
+      }
+    },
+    {
+      "name": "days",
+      "type": "multiselect",
+      "title": {
+        "en": "Days",
+        "de": "Tage",
+        "nl": "Dagen",
+        "fr": "Jours",
+        "it": "Giorni",
+        "sv": "Dagar",
+        "no": "Dager",
+        "es": "Días",
+        "da": "Dage",
+        "ru": "Дни",
+        "pl": "Dni"
+      },
+      "values": [
+        { 
+          "id": "monday", 
+          "title": { "en": "Monday" } },
+        { 
+          "id": "tuesday", 
+          "title": { "en": "Tuesday" } },
+        { 
+          "id": "wednesday", 
+          "title": { "en": "Wednesday" } },
+        { 
+          "id": "thursday", 
+          "title": { "en": "Thursday" } },
+        { 
+          "id": "friday", 
+          "title": { "en": "Friday" } },
+        { 
+          "id": "saturday", 
+          "title": { "en": "Saturday" } },
+        { 
+          "id": "sunday", 
+          "title": { "en": "Sunday" } }
+      ],
+      "conjunction": "or"
+    },
+    {
+      "name": "schedule",
+      "type": "autocomplete",
+      "title": {
+        "en": "Schedule",
+        "de": "Zeitplan",
+        "nl": "Schema",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Schema",
+        "no": "Plan",
+        "es": "Horario",
+        "da": "Tidsplan",
+        "ru": "Расписание",
+        "pl": "Harmonogram"
+      }
+    }
+
+  ]
+}

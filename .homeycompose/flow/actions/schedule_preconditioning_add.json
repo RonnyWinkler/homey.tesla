@@ -1,0 +1,162 @@
+{
+  "title": {
+    "en": "Add preconditioning schedule",
+    "de": "Vorkonditionierungsplan hinzufügen",
+    "nl": "Voorverwarmingsschema toevoegen",
+    "fr": "Ajouter le programme de préconditionnement",
+    "it": "Aggiungi programma di preriscaldamento",
+    "sv": "Lägg till förkonditioneringsschema",
+    "no": "Legg til forvarmingsplan",
+    "es": "Agregar horario de preacondicionamiento",
+    "da": "Tilføj forvarmningsplan",
+    "ru": "Добавить график предварительной подготовки",
+    "pl": "Dodaj harmonogram przygotowania"
+  },
+  "titleFormatted": {
+    "en": "Add preconditioning schedule with name [[name]] for location [[location]] at [[precondition_time]] for [[days]], repeat: [[repeat]], active: [[active]]",
+    "de": "Vorkonditionierungsplan mit Name [[name]] für Standort [[location]] um [[precondition_time]] für [[days]], wiederholen: [[repeat]], aktiv: [[active]]",
+    "nl": "Voorverwarmingsschema met naam [[name]] voor locatie [[location]] om [[precondition_time]] voor [[days]], herhalen: [[repeat]], actief: [[active]]",
+    "fr": "Ajouter le programme de préconditionnement avec le nom [[name]] pour l'emplacement [[location]] à [[precondition_time]] pour [[days]], répéter: [[repeat]], actif: [[active]]",
+    "it": "Aggiungi programma di preriscaldamento con nome [[name]] per la posizione [[location]] alle [[precondition_time]] per [[days]], ripeti: [[repeat]], attivo: [[active]]",
+    "sv": "Lägg till förkonditioneringsschema med namn [[name]] för plats [[location]] vid [[precondition_time]] för [[days]], upprepa: [[repeat]], aktiv: [[active]]",
+    "no": "Legg til forvarmingsplan med navn [[name]] for sted [[location]] kl [[precondition_time]] for [[days]], gjenta: [[repeat]], aktiv: [[active]]",
+    "es": "Agregar horario de preacondicionamiento con nombre [[name]] para la ubicación [[location]] a las [[precondition_time]] para [[days]], repetir: [[repeat]], activo: [[active]]",
+    "da": "Tilføj forvarmningsplan med navn [[name]] for placering [[location]] kl [[precondition_time]] for [[days]], gentag: [[repeat]], aktiv: [[active]]",
+    "ru": "Добавить график предварительной подготовки с именем [[name]] для местоположения [[location]] в [[precondition_time]] для [[days]], повтор: [[repeat]], активно: [[active]]",
+    "pl": "Dodaj harmonogram przygotowania z nazwą [[name]] dla lokalizacji [[location]] o [[precondition_time]] dla [[days]], powtórz: [[repeat]], aktywny: [[active]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "title": {
+        "en": "Name",
+        "de": "Name",
+        "nl": "Naam",
+        "fr": "Nom",
+        "it": "Nome",
+        "sv": "Namn",
+        "no": "Navn",
+        "es": "Nombre",
+        "da": "Navn",
+        "ru": "Имя",
+        "pl": "Nazwa"
+      }
+    },
+    {
+      "name": "precondition_time",
+      "type": "time",
+      "title": {
+        "en": "Precondition until",
+        "de": "Vorklimatisierung bis",
+        "nl": "Voorverwarmen tot",
+        "fr": "Préconditionner jusqu'à",
+        "it": "Preriscaldamento fino a",
+        "sv": "Förkonditionera till",
+        "no": "Forvarm til",
+        "es": "Preacondicionar hasta",
+        "da": "Forvarm til",
+        "ru": "Предварительная подготовка до",
+        "pl": "Przygotowanie do"
+      }
+    },
+    {
+      "name": "repeat",
+      "type": "checkbox",
+      "title": {
+        "en": "Repeat",
+        "de": "Wiederholen",
+        "nl": "Herhalen",
+        "fr": "Répéter",
+        "it": "Ripeti",
+        "sv": "Upprepa",
+        "no": "Gjenta",
+        "es": "Repetir",
+        "da": "Gentag",
+        "ru": "Повторять",
+        "pl": "Powtarzaj"
+      }
+    },
+    {
+      "name": "active",
+      "type": "checkbox",
+      "title": {
+        "en": "Active",
+        "de": "Aktiv",
+        "nl": "Actief",
+        "fr": "Actif",
+        "it": "Attivo",
+        "sv": "Aktiv",
+        "no": "Aktiv",
+        "es": "Activo",
+        "da": "Aktiv",
+        "ru": "Активно",
+        "pl": "Aktywny"
+      }
+    },
+    {
+      "name": "days",
+      "type": "multiselect",
+      "title": {
+        "en": "Days",
+        "de": "Tage",
+        "nl": "Dagen",
+        "fr": "Jours",
+        "it": "Giorni",
+        "sv": "Dagar",
+        "no": "Dager",
+        "es": "Días",
+        "da": "Dage",
+        "ru": "Дни",
+        "pl": "Dni"
+      },
+      "values": [
+        { 
+          "id": "monday", 
+          "title": { "en": "Monday" } },
+        { 
+          "id": "tuesday", 
+          "title": { "en": "Tuesday" } },
+        { 
+          "id": "wednesday", 
+          "title": { "en": "Wednesday" } },
+        { 
+          "id": "thursday", 
+          "title": { "en": "Thursday" } },
+        { 
+          "id": "friday", 
+          "title": { "en": "Friday" } },
+        { 
+          "id": "saturday", 
+          "title": { "en": "Saturday" } },
+        { 
+          "id": "sunday", 
+          "title": { "en": "Sunday" } }
+      ],
+      "conjunction": "or"
+    },
+    {
+      "name": "location",
+      "type": "autocomplete",
+      "title": {
+        "en": "Location",
+        "de": "Ort",
+        "nl": "Locatie",
+        "fr": "Emplacement",
+        "it": "Posizione",
+        "sv": "Plats",
+        "no": "Sted",
+        "es": "Ubicación",
+        "da": "Placering",
+        "ru": "Местоположение",
+        "pl": "Lokalizacja"
+      }
+    }
+
+  ]
+}

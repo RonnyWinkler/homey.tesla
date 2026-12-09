@@ -1,0 +1,52 @@
+{
+    "title": {
+        "en": "Charge schedule !{{is|isn't}} active",
+        "de": "Ladeplan !{{ist|ist nicht}} aktiv",
+        "nl": "Laadschema !{{is|is niet}} actief",
+        "fr": "Programme de charge !{{est|n'est pas}} actif",
+        "it": "Programma di ricarica !{{è|non è}} attivo",
+        "sv": "Laddschema !{{är|är inte}} aktiv",
+        "no": "Ladeplan !{{er|er ikke}} aktiv",
+        "es": "Horario de carga !{{está|no está}} activo",
+        "da": "Opladningsplan !{{er|er ikke}} aktiv",
+        "ru": "График зарядки !{{активен|не активен}}",
+        "pl": "Harmonogram ładowania !{{jest|nie jest}} aktywny"
+    },
+    "title_formatted": {
+        "en": "Charge schedule [[schedule]] !{{is|isn't}} active",
+        "de": "Ladeplan [[schedule]] !{{ist|ist nicht}} aktiv",
+        "nl": "Laadschema [[schedule]] !{{is|is niet}} actief",
+        "fr": "Programme de charge [[schedule]] !{{est|n'est pas}} actif",
+        "it": "Programma di ricarica [[schedule]] !{{è|non è}} attivo",
+        "sv": "Laddschema [[schedule]] !{{är|är inte}} aktiv",
+        "no": "Ladeplan [[schedule]] !{{er|er ikke}} aktiv",
+        "es": "Horario de carga [[schedule]] !{{está|no está}} activo",
+        "da": "Opladningsplan [[schedule]] !{{er|er ikke}} aktiv",
+        "ru": "График зарядки [[schedule]] !{{активен|не активен}}",
+        "pl": "Harmonogram ładowania [[schedule]] !{{jest|nie jest}} aktywny"
+    },
+    "args": [
+        {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=car"
+        },
+        {
+        "name": "schedule",
+        "type": "autocomplete",
+        "title": {
+            "en": "Schedule",
+            "de": "Zeitplan",
+            "nl": "Schema",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Schema",
+            "no": "Plan",
+            "es": "Horario",
+            "da": "Tidsplan",
+            "ru": "Расписание",
+            "pl": "Harmonogram"
+        }
+        }
+    ]
+}

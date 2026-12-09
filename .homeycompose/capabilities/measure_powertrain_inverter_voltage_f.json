@@ -14,7 +14,7 @@
     "pl": "Napęd inwersora"
   },
   "units": {
-    "en": "A"
+    "en": "V"
   },
   "insights": true,
   "getable": true,

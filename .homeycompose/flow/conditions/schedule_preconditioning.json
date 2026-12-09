@@ -1,0 +1,52 @@
+{
+    "title": {
+        "en": "Preconditioning schedule !{{is|isn't}} active",
+        "de": "Vorkonditionierungsplan !{{ist|ist nicht}} aktiv",
+        "nl": "Voorconditioneringsschema !{{is|is niet}} actief",
+        "fr": "Programme de préconditionnement !{{est|n'est pas}} actif",
+        "it": "Programma di preriscaldamento !{{è|non è}} attivo",
+        "sv": "Förkonditioneringsschema !{{är|är inte}} aktiv",
+        "no": "Forvarmingsplan !{{er|er ikke}} aktiv",
+        "es": "Horario de preacondicionamiento !{{está|no está}} activo",
+        "da": "Forvarmningsplan !{{er|er ikke}} aktiv",
+        "ru": "График предварительной подготовки !{{активен|не активен}}",
+        "pl": "Harmonogram przygotowania wstępnego !{{jest|nie jest}} aktywny"
+    },
+    "title_formatted": {
+        "en": "Preconditioning schedule [[schedule]] !{{is|isn't}} active",
+        "de": "Vorkonditionierungsplan [[schedule]] !{{ist|ist nicht}} aktiv",
+        "nl": "Voorconditioneringsschema [[schedule]] !{{is|is niet}} actief",
+        "fr": "Programme de préconditionnement [[schedule]] !{{est|n'est pas}} actif",
+        "it": "Programma di preriscaldamento [[schedule]] !{{è|non è}} attivo",
+        "sv": "Förkonditioneringsschema [[schedule]] !{{är|är inte}} aktiv",
+        "no": "Forvarmingsplan [[schedule]] !{{er|er ikke}} aktiv",
+        "es": "Horario de preacondicionamiento [[schedule]] !{{está|no está}} activo",
+        "da": "Forvarmningsplan [[schedule]] !{{er|er ikke}} aktiv",
+        "ru": "График предварительной подготовки [[schedule]] !{{активен|не активен}}",
+        "pl": "Harmonogram przygotowania wstępnego [[schedule]] !{{jest|nie jest}} aktywny"
+    },
+    "args": [
+        {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=car"
+        },
+        {
+        "name": "schedule",
+        "type": "autocomplete",
+        "title": {
+            "en": "Schedule",
+            "de": "Zeitplan",
+            "nl": "Schema",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Schema",
+            "no": "Plan",
+            "es": "Horario",
+            "da": "Tidsplan",
+            "ru": "Расписание",
+            "pl": "Harmonogram"
+        }
+        }
+    ]
+}

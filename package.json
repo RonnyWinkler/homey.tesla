@@ -5,6 +5,7 @@
     "flatbuffers": "^25.9.23",
     "homey-oauth2app": "^3.5.5",
     "mqtt-packet": "^9.0.2",
+    "node-forge": "^1.4.3",
     "selfsigned": "^4.0.0",
     "ws": "^8.18.3"
   }

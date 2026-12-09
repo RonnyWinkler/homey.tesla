@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Remove charge schedule",
+    "de": "Ladeplan entfernen",
+    "nl": "Laadschema verwijderen",
+    "fr": "Supprimer le programme de charge",
+    "it": "Rimuovi programma di ricarica",
+    "sv": "Ta bort laddschema",
+    "no": "Fjern ladeplan",
+    "es": "Eliminar horario de carga",
+    "da": "Fjern ladeplan",
+    "ru": "Удалить график зарядки",
+    "pl": "Usuń harmonogram ładowania"
+  },
+  "titleFormatted": {
+    "en": "Remove charge schedule [[schedule]]",
+    "de": "Ladeplan [[schedule]] entfernen",
+    "nl": "Laadschema [[schedule]] verwijderen",
+    "fr": "Supprimer le programme de charge [[schedule]]",
+    "it": "Rimuovi programma di ricarica [[schedule]]",
+    "sv": "Ta bort laddschema [[schedule]]",
+    "no": "Fjern ladeplan [[schedule]]",
+    "es": "Eliminar horario de carga [[schedule]]",
+    "da": "Fjern ladeplan [[schedule]]",
+    "ru": "Удалить график зарядки [[schedule]]",
+    "pl": "Usuń harmonogram ładowania [[schedule]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=car"
+    },
+    {
+      "name": "schedule",
+      "type": "autocomplete",
+      "title": {
+        "en": "Schedule",
+        "de": "Zeitplan",
+        "nl": "Schema",
+        "fr": "Programme",
+        "it": "Programma",
+        "sv": "Schema",
+        "no": "Plan",
+        "es": "Horario",
+        "da": "Tidsplan",
+        "ru": "Расписание",
+        "pl": "Harmonogram"
+      }
+    }
+  ]
+}
