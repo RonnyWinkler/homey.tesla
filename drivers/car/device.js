@@ -1461,7 +1461,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
 
   }
 
-  async getCarSchedules(){
+  async _getCarSchedules(){
     // const cacheIsFresh =
     //   this._scheduleUpdateTimestamp > 0 &&
     //   Date.now() - this._scheduleUpdateTimestamp < SCHEDULE_UPDATE_INTERVAL;
@@ -1506,8 +1506,33 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
       return result;
     }
     catch(error){
-      this.log("getCarSchedules error: ", error.message);
+      this.log("_getCarSchedules error: ", error.message);
     }
+  }
+
+  _updateCachedSchedule(schedule) {
+    if (schedule?.id == null) {
+      return false;
+    }
+
+    const [blockKey, listKey] = 'precondition_time' in schedule
+      ? ['preconditioning_schedule_data', 'precondition_schedules']
+      : ['charge_schedule_data', 'charge_schedules'];
+
+    this._schedules ??= {};
+    const block = (this._schedules[blockKey] ??= {});
+    const list = (block[listKey] ??= []);
+
+    const id = String(schedule.id);
+    const index = list.findIndex(entry => String(entry.id) === id);
+
+    if (index >= 0) {
+      list[index] = { ...schedule };
+    } else {
+      list.push({ ...schedule });
+    }
+
+    return true;
   }
 
   // State checks =======================================================================================
@@ -2938,7 +2963,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
   }
 
   async flowActionScheduleCharge(scheduleId, action){
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     let schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
       entry => String(entry.id) === String(scheduleId)
     );
@@ -2947,10 +2972,11 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     }
     schedule.enabled = action === 'on';
     await this._commandScheduleCharge(schedule);
+    this._updateCachedSchedule(schedule);
   }
 
   async flowActionSchedulePreconditioning(scheduleId, action){
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     let schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
       entry => String(entry.id) === String(scheduleId)
     );
@@ -2959,6 +2985,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     }
     schedule.enabled = action === 'on';
     await this._commandSchedulePreconditioning(schedule);
+    this._updateCachedSchedule(schedule);
   }
 
   async flowActionScheduleChargeRemove(scheduleId){
@@ -2984,7 +3011,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         other = true;
         break;
     }
-    await this._commandScheduleChargeRemoveBatch({home, work, other});
+    await this._commandScheduleChargeRemoveBatch(home, work, other);
   }
 
   async flowActionSchedulePreconditioningRemoveType(type){
@@ -3002,7 +3029,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         other = true;
         break;
     }
-    await this._commandSchedulePreconditioningRemoveBatch({home, work, other});
+    await this._commandSchedulePreconditioningRemoveBatch(home, work, other);
   }
  
   async flowActionScheduleChargeAdd(args){
@@ -3023,6 +3050,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
       longitude: location.longitude,
     };
     await this._commandScheduleCharge(schedule);
+    this._updateCachedSchedule(schedule);
   }
   
   async flowActionSchedulePreconditioningAdd(args){
@@ -3040,10 +3068,11 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
       longitude: location.longitude,
     };
     await this._commandSchedulePreconditioning(schedule);
+    this._updateCachedSchedule(schedule);
   }
 
   async flowActionScheduleChargeUpdate(args){
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     let schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
       entry => String(entry.id) === String(args.schedule.id)
     );
@@ -3062,10 +3091,11 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
       enabled: args.active
     };
     await this._commandScheduleCharge(updatedSchedule);
+    this._updateCachedSchedule(updatedSchedule);
   }
 
   async flowActionSchedulePreconditioningUpdate(args){
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     let schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
       entry => String(entry.id) === String(args.schedule.id)
     );
@@ -3081,6 +3111,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
       enabled: args.active
     };
     await this._commandSchedulePreconditioning(updatedSchedule);
+    this._updateCachedSchedule(updatedSchedule);
   }
 
 
@@ -3107,7 +3138,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     if (scheduleId == null) {
       return false;
     }
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     const schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
       entry => String(entry.id) === String(scheduleId)
     );
@@ -3120,7 +3151,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     if (scheduleId == null) {
       return false;
     }
-    const schedules = await this.getCarSchedules();
+    const schedules = await this._getCarSchedules();
     const schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
       entry => String(entry.id) === String(scheduleId)
     );
@@ -3131,7 +3162,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
   // FLOW AUTOCOMPLETE =======================================================================================
   async getAutocompleteScheduleChargeList(){
     // throws Error if car is offline, don't catch, show this Error in flow card
-    let carData = await this.getCarSchedules();
+    let carData = await this._getCarSchedules();
     if (!carData || !carData.charge_schedule_data || !carData.charge_schedule_data.charge_schedules || carData.charge_schedule_data.charge_schedules.length === 0){
       throw new Error("No schedules available");
     }
@@ -3148,7 +3179,7 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
 
   async getAutocompleteSchedulePreconditioningList(){
     // throws Error if car is offline, don't catch, show this Error in flow card
-    let carData = await this.getCarSchedules();
+    let carData = await this._getCarSchedules();
     if (!carData || !carData.preconditioning_schedule_data || !carData.preconditioning_schedule_data.precondition_schedules || carData.preconditioning_schedule_data.precondition_schedules.length === 0){
       throw new Error("No schedules available");
     }

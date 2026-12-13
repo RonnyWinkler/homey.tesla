@@ -548,5 +548,8 @@
   },
   "4.6.0": {
     "en": "Added charge/preconditioning schedules flow cards."
+  },
+  "4.6.1": {
+    "en": "Fixed charge/preconditioning schedules caching."
   }
 }

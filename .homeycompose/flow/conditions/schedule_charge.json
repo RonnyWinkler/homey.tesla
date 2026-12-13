@@ -12,7 +12,7 @@
         "ru": "График зарядки !{{активен|не активен}}",
         "pl": "Harmonogram ładowania !{{jest|nie jest}} aktywny"
     },
-    "title_formatted": {
+    "titleFormatted": {
         "en": "Charge schedule [[schedule]] !{{is|isn't}} active",
         "de": "Ladeplan [[schedule]] !{{ist|ist nicht}} aktiv",
         "nl": "Laadschema [[schedule]] !{{is|is niet}} actief",

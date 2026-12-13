@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tesla.car",
-  "version": "4.6.0",
+  "version": "4.6.1",
   "compatibility": ">=12.5.0",
   "platforms": [
     "local"
@@ -5695,7 +5695,7 @@
           "ru": "График зарядки !{{активен|не активен}}",
           "pl": "Harmonogram ładowania !{{jest|nie jest}} aktywny"
         },
-        "title_formatted": {
+        "titleFormatted": {
           "en": "Charge schedule [[schedule]] !{{is|isn't}} active",
           "de": "Ladeplan [[schedule]] !{{ist|ist nicht}} aktiv",
           "nl": "Laadschema [[schedule]] !{{is|is niet}} actief",
@@ -5748,7 +5748,7 @@
           "ru": "График предварительной подготовки !{{активен|не активен}}",
           "pl": "Harmonogram przygotowania wstępnego !{{jest|nie jest}} aktywny"
         },
-        "title_formatted": {
+        "titleFormatted": {
           "en": "Preconditioning schedule [[schedule]] !{{is|isn't}} active",
           "de": "Vorkonditionierungsplan [[schedule]] !{{ist|ist nicht}} aktiv",
           "nl": "Voorconditioneringsschema [[schedule]] !{{is|is niet}} actief",

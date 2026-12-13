@@ -12,7 +12,7 @@
         "ru": "График предварительной подготовки !{{активен|не активен}}",
         "pl": "Harmonogram przygotowania wstępnego !{{jest|nie jest}} aktywny"
     },
-    "title_formatted": {
+    "titleFormatted": {
         "en": "Preconditioning schedule [[schedule]] !{{is|isn't}} active",
         "de": "Vorkonditionierungsplan [[schedule]] !{{ist|ist nicht}} aktiv",
         "nl": "Voorconditioneringsschema [[schedule]] !{{is|is niet}} actief",
