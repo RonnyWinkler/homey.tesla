@@ -1510,7 +1510,8 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     }
   }
 
-  _updateCachedSchedule(schedule) {
+  // Update the cached schedules. "update": updates or adds the schedule, "delete": removes the schedule
+  _updateCachedSchedule(schedule, action = 'update') {
     if (schedule?.id == null) {
       return false;
     }
@@ -1526,10 +1527,16 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
     const id = String(schedule.id);
     const index = list.findIndex(entry => String(entry.id) === id);
 
-    if (index >= 0) {
-      list[index] = { ...schedule };
+    if (action === 'delete') {
+      if (index >= 0) {
+        list.splice(index, 1);
+      }
     } else {
-      list.push({ ...schedule });
+      if (index >= 0) {
+        list[index] = { ...schedule };
+      } else {
+        list.push({ ...schedule });
+      }
     }
 
     return true;
@@ -2989,11 +2996,27 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
   }
 
   async flowActionScheduleChargeRemove(scheduleId){
-    await this._commandScheduleChargeRemove(scheduleId);
+    const schedules = await this._getCarSchedules();
+    let schedule = schedules?.charge_schedule_data?.charge_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${scheduleId} not found`);
+    }
+    await this._commandScheduleChargeRemove(schedule.id);
+    this._updateCachedSchedule(schedule, 'delete');
   }
 
   async flowActionSchedulePreconditioningRemove(scheduleId){
-    await this._commandSchedulePreconditioningRemove(scheduleId);
+    const schedules = await this._getCarSchedules();
+    let schedule = schedules?.preconditioning_schedule_data?.precondition_schedules?.find(
+      entry => String(entry.id) === String(scheduleId)
+    );
+    if (!schedule) {
+      throw new Error(`Schedule with id ${scheduleId} not found`);
+    }
+    await this._commandSchedulePreconditioningRemove(schedule.id);
+    this._updateCachedSchedule(schedule, 'delete');
   }
 
   async flowActionScheduleChargeRemoveType(type){

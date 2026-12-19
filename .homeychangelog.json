@@ -551,5 +551,8 @@
   },
   "4.6.1": {
     "en": "Fixed charge/preconditioning schedules caching."
+  },
+  "4.6.2": {
+    "en": "Remove deleted charge/preconditioning schedules from cache."
   }
 }
