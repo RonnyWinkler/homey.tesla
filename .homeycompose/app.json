@@ -1,6 +1,6 @@
 {
   "id": "com.tesla.car",
-  "version": "4.6.2",
+  "version": "4.6.3",
   "compatibility": ">=12.5.0",
   "platforms": ["local"],
   "connectivity": ["cloud"],

@@ -3501,31 +3501,35 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
   }
 
   async _updateDeviceTelemetry(data){
-    // this.log("Update Device Telemetry: ", data);
-    // data['timestamp'] = this._getLocalTimeString(new Date());
-    data = {
-      timestamp: this._getLocalTimeSecondsString(new Date()),
-      ...data
-    };
-    data["source"] = CONSTANTS.SOURCE_TELEMETRY;
+    try{
+      // this.log("Update Device Telemetry: ", data);
+      // data['timestamp'] = this._getLocalTimeString(new Date());
+      data = {
+        timestamp: this._getLocalTimeSecondsString(new Date()),
+        ...data
+      };
+      data["source"] = CONSTANTS.SOURCE_TELEMETRY;
 
-    await this._addToTelemetryLog(data);
+      await this._addToTelemetryLog(data);
 
-    // Add car GUI settings (units), stored in device store because it's only complete sent via FleetAPI, update single fields via Telemetry
-    let guiSettings = this.getStoreValue('car_gui_settings') || {};
-    if (data.gui_settings?.gui_distance_units) {
-      guiSettings['gui_distance_units'] = data.gui_settings.gui_distance_units;
-    }
-    if (data.gui_settings?.gui_temperature_units) {
-      guiSettings['gui_temperature_units'] = data.gui_settings.gui_temperature_units;
-    }
-    if (data.gui_settings?.gui_tirepressure_units) {
-      guiSettings['gui_tirepressure_units'] = data.gui_settings.gui_tirepressure_units;
-    }
-    this.setStoreValue('car_gui_settings', guiSettings);
-    data['gui_settings'] = guiSettings;
+      // Add car GUI settings (units), stored in device store because it's only complete sent via FleetAPI, update single fields via Telemetry
+      let guiSettings = this.getStoreValue('car_gui_settings') || {};
+      if (data.gui_settings?.gui_distance_units) {
+        guiSettings['gui_distance_units'] = data.gui_settings.gui_distance_units;
+      }
+      if (data.gui_settings?.gui_temperature_units) {
+        guiSettings['gui_temperature_units'] = data.gui_settings.gui_temperature_units;
+      }
+      if (data.gui_settings?.gui_tirepressure_units) {
+        guiSettings['gui_tirepressure_units'] = data.gui_settings.gui_tirepressure_units;
+      }
+      await this.setStoreValue('car_gui_settings', guiSettings);
+      data['gui_settings'] = guiSettings;
 
-    await this._updateDevice(data);
+      await this._updateDevice(data);
+    } catch (error) {
+      this.error('Error updating device telemetry in _updateDeviceTelemetry():', error);
+    }
   }
 
   async _updateDeviceTelemetryConnectionStatus(status){

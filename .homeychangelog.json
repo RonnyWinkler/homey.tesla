@@ -554,5 +554,8 @@
   },
   "4.6.2": {
     "en": "Remove deleted charge/preconditioning schedules from cache."
+  },
+  "4.6.3": {
+    "en": "Adjusted energy site meter summary."
   }
 }

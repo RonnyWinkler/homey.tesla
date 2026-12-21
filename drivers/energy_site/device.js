@@ -153,6 +153,7 @@ module.exports = class EnergySiteDevice extends TeslaOAuth2Device {
                 energySite["historyDays"] = {};
                 energySite["historyDays"]["today"] = await this._getEnergySiteHistory(0, energySite["siteInfo"].installation_time_zone, energySite["liveStatus"].timestamp );
                 energySite["historyDays"]["yesterday"] = await this._getEnergySiteHistory(-1, energySite["siteInfo"].installation_time_zone, energySite["liveStatus"].timestamp );
+                this._lastHistorySync = Date.now();
             }
         }
         catch(error){
@@ -172,7 +173,10 @@ module.exports = class EnergySiteDevice extends TeslaOAuth2Device {
         if (energySite["historyDays"] != undefined) {
             let yesterday = energySite["historyDays"].yesterday;
             let today = energySite["historyDays"].today;
-            if (yesterday != undefined && today != undefined) {
+
+            // Fix for cases where yesterday or today might be undefined or missing timestamp
+            // if (yesterday != undefined && today != undefined) {
+            if (yesterday?.timestamp && today?.timestamp) {
                 let lastMeter = this.getStoreValue('energy_meter_yesterday') || {};
                 if (lastMeter.timestamp != yesterday.timestamp) {
                     // new day, add yester consumption to history and save
