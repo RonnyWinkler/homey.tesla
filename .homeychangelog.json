@@ -557,5 +557,8 @@
   },
   "4.6.3": {
     "en": "Adjusted energy site meter summary."
+  },
+  "4.7.0": {
+    "en": "Fixed 'Session info hmac invalid' error for car keys having leading zeros (Github issue #10)."
   }
 }

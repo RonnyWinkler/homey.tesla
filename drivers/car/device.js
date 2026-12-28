@@ -1002,6 +1002,9 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         this.log("_getCarDataTarget Error sending BLE command: "+error.message);
         await this._countApiRequest( CONSTANTS.API_REQUEST_COUNTER_BLE_ERROR );
         await this.handleApiError(error, CONSTANTS.API_ERROR_BLE);
+        if (this.bleApi != undefined){
+          await this.bleApi.disconnect();
+        }
         if (this.getSetting('api_ble_active') == CONSTANTS.BLE_ONLY){
           // ONLY BLE, no FLeetAPI, but reading Error -> interpet as offline
           this.log("BLE Error: BLE settings: BLE_ONLY. Set car state to offline.");
@@ -1691,6 +1694,9 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
           this.log("_wakeUpTarget Error sending BLE command: "+error.message);
           await this._countApiRequest( CONSTANTS.API_REQUEST_COUNTER_BLE_ERROR );
           await this.handleApiError(error, CONSTANTS.API_ERROR_BLE);
+          if (this.bleApi != undefined){
+            await this.bleApi.disconnect();
+          }
         }
       // }
     }
@@ -1894,6 +1900,9 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         this.log("_sendSignedCommandTarget Error sending BLE command: "+error.message);
         await this._countApiRequest( CONSTANTS.API_REQUEST_COUNTER_BLE_ERROR );
         await this.handleApiError(error, CONSTANTS.API_ERROR_BLE);
+        if (this.bleApi != undefined){
+          await this.bleApi.disconnect();
+        }
         if (this.getSetting('api_ble_active') == CONSTANTS.BLE_ONLY){
           // ONLY BLE, no FLeetAPI, push Error to caller for auto retry (if set in settings)
           throw error;
