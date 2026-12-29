@@ -1230,6 +1230,28 @@ module.exports = class CarDevice extends TeslaOAuth2Device {
         // downloading
         // downloading_wifi_wait
       }
+
+      // Self Driving Data
+      if (this.hasCapability('measure_car_self_driving_miles_since_reset') && data.vehicle_state && data.vehicle_state.self_driving_miles_since_reset != undefined){
+        await this.setCapabilityValue('measure_car_self_driving_miles_since_reset', data.gui_settings.gui_distance_units == 'km/hr' ? data.vehicle_state.self_driving_miles_since_reset * CONSTANTS.MILES_TO_KM : data.vehicle_state.self_driving_miles_since_reset);
+        // Capability units
+        if (data.gui_settings && data.gui_settings.gui_distance_units){
+          let co = {};
+          try{
+            co = this.getCapabilityOptions("measure_car_self_driving_miles_since_reset");
+          }
+          catch(error){}
+          let distUnit = data.gui_settings.gui_distance_units == 'km/hr' ? 'km' : 'mi';
+          if (!co || !co.units || co.units != distUnit){
+            co['units'] = distUnit;
+            this.setCapabilityOptions('measure_car_self_driving_miles_since_reset', co);
+          }
+        }
+      }
+      if (this.hasCapability('car_self_driving_software_version') && data.vehicle_state && data.vehicle_state.self_driving_software_version != undefined){
+        await this.setCapabilityValue('car_self_driving_software_version', data.vehicle_state.self_driving_software_version);
+      }
+
     }
 
     // Battery

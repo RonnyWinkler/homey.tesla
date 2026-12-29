@@ -1,0 +1,39 @@
+{
+    "title": {
+    "en": "FSD/TAD version changed",
+    "de": "FSD/TAD-Version geändert",
+    "nl": "FSD/TAD-versie gewijzigd",
+    "fr": "Version FSD/TAD modifiée",
+    "it": "Versione FSD/TAD modificata",
+    "sv": "FSD/TAD-version ändrad",
+    "no": "FSD/TAD-versjon endret",
+    "es": "Versión FSD/TAD cambiada",
+    "da": "FSD/TAD-version ændret",
+    "ru": "Версия FSD/TAD изменена",
+    "pl": "Wersja FSD/TAD zmieniona"
+    },
+    "tokens": [
+        {
+            "name": "car_self_driving_software_version",
+            "type": "string",
+            "title": {
+                "en": "FSD/TAD version",
+                "de": "FSD/TAD-Version",
+                "nl": "FSD/TAD-versie",
+                "fr": "Version FSD/TAD",
+                "it": "Versione FSD/TAD",
+                "sv": "FSD/TAD-version",
+                "no": "FSD/TAD-versjon",
+                "es": "Versión FSD/TAD",
+                "da": "FSD/TAD-version",
+                "ru": "Версия FSD/TAD",
+                "pl": "Wersja FSD/TAD"
+            }
+        }
+    ],
+    "args": [{
+        "name": "device",
+        "type": "device",
+        "filter": "driver_id=car"
+    }]
+}

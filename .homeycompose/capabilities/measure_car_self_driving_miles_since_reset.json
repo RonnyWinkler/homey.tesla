@@ -1,0 +1,22 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Self driving distance since reset",
+    "de": "Selbstfahrstrecke seit Zurücksetzung",
+    "nl": "Zelfrijdende afstand sinds reset",
+    "fr": "Distance de conduite autonome depuis la réinitialisation",
+    "it": "Distanza di guida autonoma dall'azzeramento",
+    "sv": "Självkörande sträcka sedan återställning",
+    "no": "Selvkjørende avstand siden tilbakestilling",
+    "es": "Distancia de conducción autónoma desde el reinicio",
+    "da": "Selvkørende afstand siden nulstilling",
+    "ru": "Расстояние автономного вождения с момента сброса",
+    "pl": "Odległość autonomicznej jazdy od resetu"
+  },
+  "units": "km",
+  "decimals": 2,
+  "insights": true,
+  "getable": true,
+  "setable": false,
+  "icon": "./assets/capability_icons/measure_car_self_driving_miles_since_reset.svg"
+}

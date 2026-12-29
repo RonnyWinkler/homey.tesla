@@ -279,6 +279,45 @@ enum Field {
   RearDefrostEnabled = 255;
   ChargeRateMilePerHour = 256;
   Deprecated_3 = 257;
+
+  // fields 258-259 are first available in firmware version 2025.44.25.5 (device client version 1.2.0)
+
+  MilesSinceReset = 258;
+  SelfDrivingMilesSinceReset = 259;
+
+  // fields 260-269 are first available in firmware version 2026.32 (device client version 1.3.0)
+
+  GpsAccuracyMeters = 260;
+  LifetimeEnergyChargedKwh = 261;
+  BrickSocMinPercent = 262;
+  NominalFullPackEnergyKwh = 263;
+  GradeEstimatePercent = 264;
+  MaxSpeedToReachDestinationMph = 265;
+  SoftwareUpdateAvailable = 266;
+  SoftwareUpdateInProgress = 267;
+  RemoteStartActive = 268;
+  SemiCruiseSpeedLimitMph = 269; // Semi-truck only
+
+  Cabin12vPortKeepOn = 270; // Semi-truck only
+  Cabin48vPortKeepOn = 271; // Semi-truck only
+
+  // fields 272-277 are first available in firmware versions 2026.32.300 and 2026.38.6
+
+  AccessoryRail = 272;
+  PowerTransferStatus = 273;
+  AutomaticEmergencyBrakingState = 274;
+  RollingResistanceCoefficient = 275;
+  LifetimeDcChargeEnergyKwh = 276;
+  SemiVehicleMassKg = 277; // Semi-truck only
+
+  // fields 278-279 are first available in firmware version 2026.44.3 (device client version 1.3.1)
+
+  SelfDrivingSoftwareVersion = 278;
+  SemiTrailerLatched = 279; // Semi-truck only
+
+  // field 280 is first available in firmware version 2026.38.300 (device client version 1.3.0)
+
+  SemiCruiseActive = 280; // Semi-truck V2 only
 }
 
 // ChargingState is deprecated and not used
@@ -420,6 +459,8 @@ enum CarTypeValue {
     CarTypeModelY = 4;
     CarTypeSemiTruck = 5;
     CarTypeCybertruck = 6;
+    CarTypeSemiTruckV2 = 7;
+    CarTypeCybercab = 8;
 }
 
 enum ChargePortValue {
@@ -652,6 +693,33 @@ enum SunroofInstalledState {
   SunroofInstalledStateGen2Installed = 3;
 }
 
+enum CabinPortKeepOnState {
+  CabinPortKeepOnStateUnknown = 0;
+  CabinPortKeepOnStateOff = 1;
+  CabinPortKeepOnStateOn = 2;
+}
+
+enum AutomaticEmergencyBrakingStateValue {
+  AutomaticEmergencyBrakingStateUnknown = 0;
+  AutomaticEmergencyBrakingStateUnavailable = 1;
+  AutomaticEmergencyBrakingStateStandby = 2;
+  AutomaticEmergencyBrakingStateEnabled = 3;
+  AutomaticEmergencyBrakingStateStandstill = 4;
+}
+
+enum PowerTransferStatusValue {
+  PowerTransferStatusUnknown = 0;
+  PowerTransferStatusStandby = 1;
+  PowerTransferStatusFaulted = 2;
+  PowerTransferStatusEmergencyShutdown = 3;
+  PowerTransferStatusExtEvseTestAllowed = 4;
+  PowerTransferStatusExtPrechargeAllowed = 5;
+  PowerTransferStatusChargeEnabling = 6;
+  PowerTransferStatusChargeEnabled = 7;
+  PowerTransferStatusGracefulShutdown = 8;
+  PowerTransferStatusBlocked = 9;
+}
+
 enum TurnSignalState {
   TurnSignalStateUnknown = 0;
   TurnSignalStateOff = 1;
@@ -745,6 +813,9 @@ message Value {
     TurnSignalState turn_signal_state_value = 52;
     MediaStatus media_status_value = 53;
     SunroofInstalledState sunroof_installed_state_value = 54;
+    CabinPortKeepOnState cabin_port_keep_on_value = 55;
+    PowerTransferStatusValue power_transfer_status_value = 57;
+    AutomaticEmergencyBrakingStateValue automatic_emergency_braking_state_value = 60;
   }
 }
 

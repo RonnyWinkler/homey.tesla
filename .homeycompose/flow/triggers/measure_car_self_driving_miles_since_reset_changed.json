@@ -1,0 +1,39 @@
+{
+    "title": {
+        "en": "Self driving distance since reset changed",
+        "de": "Selbstfahrstrecke seit Zurücksetzung geändert",
+        "nl": "Zelfrijdende afstand sinds reset gewijzigd",
+        "fr": "Distance de conduite autonome depuis la réinitialisation modifiée",
+        "it": "Distanza di guida autonoma dall'azzeramento modificata",
+        "sv": "Självkörande sträcka sedan återställning ändrad",
+        "no": "Selvkjørende avstand siden tilbakestilling endret",
+        "es": "Distancia de conducción autónoma desde el reinicio cambiada",
+        "da": "Selvkørende afstand siden nulstilling ændret",
+        "ru": "Расстояние автономного вождения с момента сброса изменено",
+        "pl": "Odległość autonomicznej jazdy od resetu zmieniona"
+    },
+    "tokens": [
+        {
+            "name": "measure_car_self_driving_miles_since_reset",
+            "type": "number",
+            "title": {
+                "en": "Self driving distance since reset",
+                "de": "Selbstfahrstrecke seit Zurücksetzung",
+                "nl": "Zelfrijdende afstand sinds reset",
+                "fr": "Distance de conduite autonome depuis la réinitialisation",
+                "it": "Distanza di guida autonoma dall'azzeramento",
+                "sv": "Självkörande sträcka sedan återställning",
+                "no": "Selvkjørende avstand siden tilbakestilling",
+                "es": "Distancia de conducción autónoma desde el reinicio",
+                "da": "Selvkørende afstand siden nulstilling",
+                "ru": "Расстояние автономного вождения с момента сброса",
+                "pl": "Odległość autonomicznej jazdy od resetu"
+            }
+        }
+    ],
+    "args": [{
+        "name": "device",
+        "type": "device",
+        "filter": "driver_id=car"
+    }]
+}

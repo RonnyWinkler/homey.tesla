@@ -1,0 +1,20 @@
+{
+  "type": "string",
+  "title": {
+    "en": "FSD/TAD version",
+    "de": "FSD/TAD-Version",
+    "nl": "FSD/TAD-versie",
+    "fr": "Version FSD/TAD",
+    "it": "Versione FSD/TAD",
+    "sv": "FSD/TAD-version",
+    "no": "FSD/TAD-versjon",
+    "es": "Versión FSD/TAD",
+    "da": "FSD/TAD-version",
+    "ru": "Версия FSD/TAD",
+    "pl": "Wersja FSD/TAD"
+  },
+  "insights": true,
+  "getable": true,
+  "setable": false,
+  "icon": "./assets/capability_icons/car_self_driving_software_version.svg"
+}

@@ -41,7 +41,8 @@
         "measure_car_tpms_pressure_rl",
         "measure_car_tpms_pressure_rr",
 
-
+        "car_self_driving_software_version",
+        "measure_car_self_driving_miles_since_reset",
 
         "car_refresh",
         "car_wake_up",

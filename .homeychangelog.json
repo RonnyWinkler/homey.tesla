@@ -560,5 +560,8 @@
   },
   "4.7.0": {
     "en": "Fixed 'Session info hmac invalid' error for car keys having leading zeros (Github issue #10)."
+  },
+  "4.8.0": {
+    "en": "Added new Telemetry fields: SelfDriving version, SelfDriving distance since reset (car version >=2026.44.3)."
   }
 }
