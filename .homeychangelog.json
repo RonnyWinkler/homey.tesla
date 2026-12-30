@@ -563,5 +563,8 @@
   },
   "4.8.0": {
     "en": "Added new Telemetry fields: SelfDriving version, SelfDriving distance since reset (car version >=2026.44.3)."
+  },
+  "4.8.1": {
+    "en": "Fixed MQTT reconnect issue (Telemetry)."
   }
 }
